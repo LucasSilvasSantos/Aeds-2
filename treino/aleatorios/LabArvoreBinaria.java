@@ -1,150 +1,163 @@
-import java.util.scanner;
+
+import java.util.Scanner;
 
 class No {
-int elemento;
-No esq;
-No dir;
-No( int elemento ){
+    int elemento;
+    No esq;
+    No dir;
 
-this(elemento, null, null ); // faço o construtor da classe no 
+    No(int elemento) {
+        this(elemento, null, null);
+    }
 
-
+    No(int elemento, No esq, No dir) {
+        this.elemento = elemento;
+        this.esq = esq;
+        this.dir = dir;
+    }
 }
-
-No(int elemento, No esq, No dir){
-
-this.elemento = elemento;
-this.esq = esq;
-this.dir = dir;
-}
-
-
-}
-
 
 class ArvoreBinaria {
-No raiz;
-ArvoreBinaria(){raiz = null; } // construtor da classe arvore, no raiz começa apontando para null
+    No raiz;
 
+    ArvoreBinaria() {
+        raiz = null;
+    }
 
-void inseririncio ( int x ) {
-if (raiz == null) new No (x);
+    // INSERÇÃO
+    public void inserir(int x) {
+        raiz = inserir(x, raiz);
+    }
 
-}
-void inserir ( int x, No pos) throws Exception {
-if(pos == null) {
-pos = new No (x); // se o no atual for null, eu crio um outro no passando o elemento 
-}
+    private No inserir(int x, No pos) {
+        if (pos == null) {
+            pos = new No(x);
+        }
+        else if (x < pos.elemento) {
+            pos.esq = inserir(x, pos.esq);
+        }
+        else if (x > pos.elemento) {
+            pos.dir = inserir(x, pos.dir);
+        }
 
-else if(x < pos.elemento) inserir(x,esq);
-else if(x > pos.elemento) inserir(x,dir);
-else throw new Exception ("Erro");
+        return pos;
+    }
 
-return pos; 
+    // PESQUISA
+    public boolean pesquisar(int x) {
+        return pesquisar(x, raiz);
+    }
 
+    private boolean pesquisar(int x, No pos) {
+        if (pos == null) {
+            return false;
+        }
 
-}
+        System.out.print(pos.elemento + " ");
 
+        if (x == pos.elemento) {
+            return true;
+        }
+        else if (x < pos.elemento) {
+            return pesquisar(x, pos.esq);
+        }
+        else {
+            return pesquisar(x, pos.dir);
+        }
+    }
 
-boolean pesquisar(int x) {
-return pesquisar(x,raiz);
+    // PRE-ORDEM
+    public void caminharPre() {
+        if (raiz == null) {
+            System.out.println("V");
+        }
+        else {
+            caminharPre(raiz);
+            System.out.println();
+        }
+    }
 
-}
+    private void caminharPre(No i) {
+        if (i != null) {
+            System.out.print(i.elemento + " ");
+            caminharPre(i.esq);
+            caminharPre(i.dir);
+        }
+    }
 
-boolean pesquisar ( int x, No pos){
-  boolean resp;
+    // POS-ORDEM
+    public void caminharPos() {
+        if (raiz == null) {
+            System.out.println("V");
+        }
+        else {
+            caminharPos(raiz);
+            System.out.println();
+        }
+    }
 
-  if(pos == null) {resp false;System.out.println ("N")};
-  else if( x == pos.elemento){ resp true;System.out.println ("S")};
-  else if (x < pos.elemento) resp = pesquisar(x, pos.esq);
-  else {
-    resp = pesquisar(x, pos.dir);
-  } 
- return resp;
+    private void caminharPos(No i) {
+        if (i != null) {
+            caminharPos(i.esq);
+            caminharPos(i.dir);
+            System.out.print(i.elemento + " ");
+        }
+    }
 
+    // EM ORDEM
+    public void caminharEm() {
+        if (raiz == null) {
+            System.out.println("V");
+        }
+        else {
+            caminharEm(raiz);
+            System.out.println();
+        }
+    }
 
-}
-
-void caminharcentral () {
-
-caminharcentral(raiz); // passa raiz que é onde o no se inicia 
-
-}
-
-
-void caminharcentral (No i){
-if( i == null) System.out.prinln("V");
-if( i != null ) {
-caminharcentral(i.esq);
-System.out.println(i.elemento + "");
-caminharcentral(i.dir);
-
-}
-
-}
-
-void caminharpreordem () {
-
-caminharpreordem(raiz); // passa raiz que é onde o no se inicia 
-
-}
-
-
-void caminharpreordem (No i){
-if( i == null) System.out.prinln("V");
-if( i != null ) {
-System.out.println(i.elemento + "");  
-caminharpreordem(i.esq);
-caminharpreordem(i.dir);
-
-}
-}
-
-void caminharposordem () {
-
-caminharposordem(raiz); // passa raiz que é onde o no se inicia 
-
-}
-
-
-void caminharposordem (No i){
-if( i == null) System.out.prinln("V");
-if( i != null ) {  
-caminharposordem(i.esq);
-caminharposordem(i.dir);
-System.out.println(i.elemento + "");  
-}
-}
-
-
-}
-
-public static void main ( String [] args){
-Scanner sc = new Scanner (System.in);
-String options= sc.next();
-int x =sc.nextint ();
-
-
-if (charAt.options(0) == "P" || charAt.options(0) == "p"){
-ArvoreBinaria.pesquisar(x);
-}
-
-else if (charAt.options(0) == "E" && charAt.options(1)== "M" || charAt.options(0) == "e" && charAt.options(1)== "m" ){
-ArvoreBinaria.caminharcentral();
+    private void caminharEm(No i) {
+        if (i != null) {
+            caminharEm(i.esq);
+            System.out.print(i.elemento + " ");
+            caminharEm(i.dir);
+        }
+    }
 }
 
-else if (charAt.options(0) == "P" && charAt.options(1)== "R" && charAt.options(2) == "E" ){
-ArvoreBinaria.caminharpreordem();
-}
+public class LabArvoreBinaria {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        ArvoreBinaria arvore = new ArvoreBinaria();
 
+        while (sc.hasNext()) {
+            String op = sc.next().toUpperCase();
 
-else if (charAt.options(0) == "P" && charAt.options(1)== "O" && charAt.options(2) == "S" ){
-ArvoreBinaria.caminharposordem();
-}
+            switch (op) {
+                case "I":
+                    int x = sc.nextInt();
+                    arvore.inserir(x);
+                    break;
 
-else if (charAt.options(0) == "I" || charAt.options(0) == "i"){
-ArvoreBinaria.inserir(x);
-}
+                case "P":
+                    int y = sc.nextInt();
+                    boolean achou = arvore.pesquisar(y);
+                    System.out.println(achou ? "S" : "N");
+                    break;
 
+                case "PRE":
+                    arvore.caminharPre();
+                    break;
 
+                case "POS":
+                    arvore.caminharPos();
+                    break;
+
+                case "EM":
+                    arvore.caminharEm();
+                    break;
+            }
+        }
+
+        sc.close();
+    }
 }

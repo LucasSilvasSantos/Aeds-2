@@ -26,10 +26,8 @@ class ArvoreBinaria{
 
 /* INSERÇÃO */
 
-void inserir ( int x ) throws Exception {
+void inseririnicio ( int x ) throws Exception {
  if (raiz == null) raiz = new No(x); // se a raiz for null, cria um novo nó com o elemento x e atribui à raiz
- else inserir(x, raiz); // caso contrário, chama o método auxiliar para inserir o elemento na árvore
-
 }
 
 void inserir ( int x , No i ) throws Exception {
@@ -84,7 +82,9 @@ int altura ( ){
 return altura (raiz); // chama o método auxiliar para calcular a altura da árvore, começando pela raiz
 }
 
-
+int altura (){
+if(raiz == null ) 
+}
 
 
 }
