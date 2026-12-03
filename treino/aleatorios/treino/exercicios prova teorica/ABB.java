@@ -1,126 +1,96 @@
-import.java.util.Scanner;
+import java.util.ArrayDeque;
+import java.util.Scanner;
 
+public class ABB {
+    private static class No {
+        final int elemento;
+        No esq, dir;
+        int nivel = 1;
 
-class No {
- No esq,dir;
- int nivel;
- int elemento;
+        No(int elemento) {
+            this.elemento = elemento;
+        }
 
-     public  No ( int elemento){
- 
-     this.esq = esq;
-     this.dir = dir;
-     this.nivel = 1;
-     this.elemento = elemento;
+        void setNivel() {
+            nivel = 1 + Math.max(getNivel(esq), getNivel(dir));
+        }
 
-     }
-    
-  public void setNivel () {
+        static int getNivel(No no) {
+            return no == null ? 0 : no.nivel;
+        }
 
-  nivel = 1 + Math.max (getNivel (esq), getNivel(dir));
-
-
-  }
-
- public static getNivel (No i){
-
-  if (i == null){
-
-return 0;
-
-  }
-else {
-
-    return i.nivel;
-}
-
- }
- 
-}
-
-class ABB {
-No raiz;
-int desesq = 0; // - 2 
-int incesq = 0 ; //-1
-int equilibrado =0; // 0
-int incdir = 0 ; // 1 
-int desdir = 0; // +2
-
-public class ABB (){
- raiz = null;
-
-}
-
-public void inserir (int x){
-
-  raiz = inserir(x, raiz);
-}
-
-void inserir (int x, No i){
-  if ( i == null){
- return new No (x);
-
-  }
-
-else if (x < i.elemento){
-  i.esq = inserir(x,i.esq);
-
-}
-else if (x > i.elemento){
-  i.dir = inserir(x,i.dir);
-
-}
-
- else {
-
- return i;
-
- }
-
-}
-
-int fatordebalanceamento (No i ){
-return No.getnivel(i.dir) - No.getnivel(i.esq);
-
-}
-
- int contar (No i) {
-        if (fatordebalanceamento(i) < 0) {
-            if (fatordebalanceamento(i.esq) = 0) {
-                incesq ++;
-            } else {
-                desesq ++ 
-            }
-        } else {
-             else if (fatordebalanceamento(i.dir) = 1 ) {
-                incdir ++;
-            } else if  {
-                desdir ++;
-            }
+        int fatorDeBalanceamento() {
+            return getNivel(dir) - getNivel(esq);
         }
     }
 
+    private No raiz;
+    private final ArrayDeque<No> nosInseridos = new ArrayDeque<>();
 
-}
+    public void inserir(int elemento) {
+        No atual = raiz;
+        No pai = null;
 
+        while (atual != null) {
+            pai = atual;
+            if (elemento < atual.elemento) {
+                atual = atual.esq;
+            } else if (elemento > atual.elemento) {
+                atual = atual.dir;
+            } else {
+                return;
+            }
+        }
 
-
-
-public static void main ( String [] args){
-  Scanner sc = New Scanner (System.in);
-    while(sc.hasNextInt()){
-   int n =sc.nextInt();
-   ABB arvore = new ABB ();
-   for( int i = 0; i < n ; i ++){
-       int chave = sc.nextInt();
-       arvore.inserir(chave);
-   }
-
-
+        No novo = new No(elemento);
+        if (pai == null) {
+            raiz = novo;
+        } else if (elemento < pai.elemento) {
+            pai.esq = novo;
+        } else {
+            pai.dir = novo;
+        }
+        nosInseridos.push(novo);
     }
 
+    private int[] contar() {
+        int[] contagem = new int[5];
 
+        // Na ordem inversa de inserção, os filhos são visitados antes do pai.
+        for (No no : nosInseridos) {
+            no.setNivel();
+            int fator = no.fatorDeBalanceamento();
 
+            if (fator <= -2) {
+                contagem[0]++;
+            } else if (fator == -1) {
+                contagem[1]++;
+            } else if (fator == 0) {
+                contagem[2]++;
+            } else if (fator == 1) {
+                contagem[3]++;
+            } else {
+                contagem[4]++;
+            }
+        }
 
+        return contagem;
+    }
 
+    public static void main(String[] args) {
+        try (Scanner sc = new Scanner(System.in)) {
+            while (sc.hasNextInt()) {
+                int n = sc.nextInt();
+                ABB arvore = new ABB();
+
+                for (int i = 0; i < n; i++) {
+                    arvore.inserir(sc.nextInt());
+                }
+
+                int[] contagem = arvore.contar();
+                System.out.println(contagem[0] + " " + contagem[1] + " " + contagem[2]
+                        + " " + contagem[3] + " " + contagem[4]);
+            }
+        }
+    }
 }
